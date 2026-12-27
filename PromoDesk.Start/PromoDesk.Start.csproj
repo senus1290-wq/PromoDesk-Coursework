@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{00C51333-FC8E-5EA6-8D35-C8685046861A}</ProjectGuid>
+    
+    <RootNamespace>PromoDesk.Start</RootNamespace>
+    <AssemblyName>PromoDesk.Start</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <OutputType>WinExe</OutputType>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PromoDesk.Wpf\PromoDesk.Wpf.csproj"><Project>{F0A3F862-270E-551C-88B9-FD5A13971B40}</Project><Name>PromoDesk.Wpf</Name></ProjectReference>
+    <ProjectReference Include="..\PromoDesk.BLL\PromoDesk.BLL.csproj"><Project>{79C3C1E1-5009-56CD-BF11-EE995A128B09}</Project><Name>PromoDesk.BLL</Name></ProjectReference>
+    <ProjectReference Include="..\PromoDesk.DAL\PromoDesk.DAL.csproj"><Project>{B3119076-95E4-51D1-A05B-AD48C6BA9381}</Project><Name>PromoDesk.DAL</Name></ProjectReference>
+    <ProjectReference Include="..\PromoDesk.Interfaces\PromoDesk.Interfaces.csproj"><Project>{21B998AF-B75E-545B-81F3-EF737461EDF8}</Project><Name>PromoDesk.Interfaces</Name></ProjectReference>
+    <ProjectReference Include="..\PromoDesk.Domain\PromoDesk.Domain.csproj"><Project>{4F46EA23-3BC5-5B74-B702-2CA9BC1F5FF0}</Project><Name>PromoDesk.Domain</Name></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

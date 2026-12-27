@@ -1,0 +1,232 @@
+﻿<Window x:Class="PromoDesk.Wpf.Views.DeskWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="PromoDesk  ·  Учёт раздач" Height="825" Width="1320"
+        MinWidth="1030" MinHeight="680" Background="#F3F6FA" FontFamily="Segoe UI" FontSize="14"
+        Foreground="#193049" WindowStartupLocation="CenterScreen" Language="ru-RU" UseLayoutRounding="True">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+        <Style TargetType="TextBox">
+            <Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#B8CAD9"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="35"/><Setter Property="Padding" Value="14,7"/>
+            <Setter Property="Background" Value="#146756"/><Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Panel" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="5">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="Background" Value="#145383"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Panel" Property="Background" Value="#E9EEF3"/><Setter Property="Foreground" Value="#6A7E8E"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Panel" Property="Background" Value="#0C3B34"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/><Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#DFE9F0"/>
+            <Setter Property="RowHeight" Value="35"/><Setter Property="Background" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F5F8FB"/><Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Padding" Value="7,9"/><Setter Property="Background" Value="#E6EDF4"/>
+            <Setter Property="Foreground" Value="#294766"/><Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell">
+                <Border Background="{TemplateBinding Background}" Padding="7,0">
+                    <ContentPresenter VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style TargetType="TabItem"><Setter Property="Padding" Value="17,9"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#4B647B"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,6,0,4"/>
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="19"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,9"/>
+        </Style>
+        <Style x:Key="Metric" TargetType="TextBlock" BasedOn="{StaticResource Heading}">
+            <Setter Property="Margin" Value="0,2,0,4"/><Setter Property="FontSize" Value="21"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="#132F48" Padding="22,12">
+            <DockPanel IsEnabled="{Binding Enabled}">
+                <Button DockPanel.Dock="Right" Content="Обновить" Background="#31516C" Command="{Binding Refresh}"/>
+                <ComboBox DockPanel.Dock="Right" Margin="14,0" Width="210" ItemsSource="{Binding Staff}"
+                          DisplayMemberPath="Name" SelectedItem="{Binding Actor, Mode=TwoWay}"/>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Role}" Foreground="#D1E1EF" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="PromoDesk" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                    <TextBlock Text="Учёт раздач" Foreground="#B3D6E9" Margin="20,0,0,0" VerticalAlignment="Center" FontSize="16"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Padding="22,10" Background="#E2ECF4">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Foreground="#4B647B" Margin="10,0,0,0" Text="Учебная база  ·  МСК"/>
+                <TextBlock Text="{Binding Message}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+        <TabControl IsEnabled="{Binding Enabled}" Margin="18,14" SelectedIndex="{Binding Tab, Mode=TwoWay}"
+                    Background="White" BorderBrush="#CEDCE6" Padding="16" FontWeight="Normal">
+            <TabItem Header="Раздачи и заявки">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel>
+                        <TextBlock Text="Раздача" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="16" FontWeight="SemiBold"/>
+                        <ComboBox ItemsSource="{Binding Listings}" DisplayMemberPath="Name" SelectedItem="{Binding Selected, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <TextBlock Grid.Row="1" Text="{Binding CampaignInfo}" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                    <Border Grid.Row="2" Background="#EDF6F5" Padding="14,3" CornerRadius="6" Margin="0,7,0,12">
+                        <UniformGrid Columns="4">
+                            <StackPanel><TextBlock Style="{StaticResource Caption}" Text="Свободно мест"/><TextBlock Style="{StaticResource Metric}" Text="{Binding Tiles[0]}"/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Caption}" Text="В резерве"/><TextBlock Style="{StaticResource Metric}" Text="{Binding Tiles[1]}"/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Caption}" Text="Выплачено"/><TextBlock Style="{StaticResource Metric}" Text="{Binding Tiles[2]}"/></StackPanel>
+                            <StackPanel><TextBlock Style="{StaticResource Caption}" Text="Свободный бюджет"/><TextBlock Style="{StaticResource Metric}" Foreground="#156757" Text="{Binding Tiles[3]}"/></StackPanel>
+                        </UniformGrid>
+                    </Border>
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="335"/></Grid.ColumnDefinitions>
+                        <DockPanel Margin="0,0,16,0">
+                            <Grid DockPanel.Dock="Bottom" Margin="0,8,0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0"><TextBlock Text="Покупатель" Style="{StaticResource Caption}"/><TextBox MaxLength="80" Text="{Binding Buyer, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0"><TextBlock Text="№ заказа" Style="{StaticResource Caption}"/><TextBox MaxLength="60" Text="{Binding OrderNo, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel Grid.Column="2" Margin="0,0,8,0"><TextBlock Text="Сумма, ₽" Style="{StaticResource Caption}"/><TextBox Text="{Binding PriceText, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel Grid.Column="3"><TextBlock Text="Резерв" Style="{StaticResource Caption}"/><TextBlock Text="{Binding ReserveHint}" Padding="0,7,0,0" FontWeight="SemiBold"/></StackPanel>
+                                <Button Grid.Column="4" VerticalAlignment="Bottom" Command="{Binding Register}" Content="Добавить заказ"/>
+                            </Grid>
+                            <DataGrid ItemsSource="{Binding Requests}" SelectedItem="{Binding Request, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Заказ" Binding="{Binding Record.OrderNo}" Width="1*" MinWidth="95"/>
+                                    <DataGridTextColumn Header="Покупатель" Binding="{Binding Record.Buyer}" Width="1.25*" MinWidth="110"/>
+                                    <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding Record.PaidPrice, StringFormat=N2}" Width="1*" MinWidth="85"/>
+                                    <DataGridTextColumn Header="Расчёт, ₽" Binding="{Binding Record.Amount, StringFormat=N2}" Width="1*" MinWidth="90"/>
+                                    <DataGridTextColumn Header="Баллы" Binding="{Binding Record.Stars}" Width="68"/>
+                                    <DataGridTextColumn Header="Статус" Binding="{Binding Label}" Width="1.4*" MinWidth="128"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                        <Border Grid.Column="1" BorderThickness="1" BorderBrush="#DBE6EE" CornerRadius="6" Padding="14,11">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="0,0,4,0">
+                                    <TextBlock Style="{StaticResource Heading}" Text="{Binding Request.Record.OrderNo, TargetNullValue=Заявка, FallbackValue=Заявка}"/>
+                                    <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Foreground="#456178" MinHeight="56"/>
+                                    <TextBlock Text="Подтверждение или причина" Style="{StaticResource Caption}"/>
+                                    <TextBox Text="{Binding Detail, UpdateSourceTrigger=PropertyChanged}" MaxLength="200"/>
+                                    <Button Margin="0,10,0,0" Content="Подтвердить выкуп" Command="{Binding Purchase}"/>
+                                    <TextBlock Text="Оценка в отзыве" Style="{StaticResource Caption}"/>
+                                    <DockPanel>
+                                        <ComboBox DockPanel.Dock="Left" Width="65" Margin="0,0,8,0" ItemsSource="{Binding Marks}" SelectedItem="{Binding Stars, Mode=TwoWay}"/>
+                                        <Button Command="{Binding Review}" Content="Проверить отзыв"/>
+                                    </DockPanel>
+                                    <Button Content="Отметить выплату" Command="{Binding Payout}" Margin="0,10,0,10"/>
+                                    <UniformGrid Columns="2">
+                                        <Button Margin="0,0,4,0" Background="#9A483D" Content="Отмена" Command="{Binding Cancel}"/>
+                                        <Button Margin="4,0,0,0" Background="#9A483D" Content="Возврат" Command="{Binding ReturnItem}"/>
+                                    </UniformGrid>
+                                    <TextBlock Text="Выплата доступна после выкупа и подтверждения отзыва на 5 звёзд." TextWrapping="Wrap" Style="{StaticResource Caption}"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Новая публикация">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="8,5">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,30,0">
+                            <TextBlock Text="Условия размещения" Style="{StaticResource Heading}"/>
+                            <TextBlock Text="Ответственный менеджер" Style="{StaticResource Caption}"/>
+                            <ComboBox ItemsSource="{Binding Managers}" DisplayMemberPath="Name" SelectedItem="{Binding Form.Manager, Mode=TwoWay}"/>
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="Продавец" Style="{StaticResource Caption}"/><TextBox MaxLength="100" Text="{Binding Form.Seller, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Артикул" Style="{StaticResource Caption}"/><TextBox MaxLength="60" Text="{Binding Form.Sku, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="Название товара" Style="{StaticResource Caption}"/>
+                            <TextBox MaxLength="100" Text="{Binding Form.Product, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Код или ссылка на опубликованный пост" Style="{StaticResource Caption}"/>
+                            <TextBox MaxLength="180" Text="{Binding Form.Post, UpdateSourceTrigger=PropertyChanged}"/>
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="Цена товара, ₽" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Price, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Компенсация, %" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Rate, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="Лимит участников" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Slots, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Бюджет выплат, ₽" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Budget, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="Согласованная плата за пост, ₽" Style="{StaticResource Caption}"/>
+                            <TextBox Text="{Binding Form.Fee, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Button Content="Зарегистрировать публикацию" Command="{Binding Publish}" Margin="0,20,0,4"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#ECF6F4" CornerRadius="8" Padding="24" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Heading}" Text="План расходов продавца"/>
+                                <TextBlock Text="{Binding Form.Forecast}" TextWrapping="Wrap" LineHeight="34" FontSize="16" Foreground="#13564B"/>
+                                <TextBlock Text="Прогноз предполагает выкуп всех мест по цене из поста. Фактическую компенсацию программа рассчитает по сумме заказа." TextWrapping="Wrap" Margin="0,16,0,0"/>
+                                <TextBlock Text="Плата за публикацию учитывается отдельно. Программа регистрирует пост, который менеджер уже разместил в канале." TextWrapping="Wrap" Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Журнал раздачи">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="{Binding Selected.Name}"/>
+                    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,14" Text="Здесь показана история раздачи, выбранной на первой вкладке."/>
+                    <DataGrid ItemsSource="{Binding Log}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата и время, МСК" Binding="{Binding Time, StringFormat='dd.MM.yyyy HH:mm:ss'}" Width="180"/>
+                            <DataGridTextColumn Header="Сотрудник" Binding="{Binding Staff}" Width="175"/>
+                            <DataGridTextColumn Header="Заказ" Binding="{Binding Order}" Width="135"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Label}" Width="165"/>
+                            <DataGridTextColumn Header="Подтверждение или причина" Binding="{Binding Detail}" Width="*" MinWidth="220"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Отчёт владельца" Visibility="{Binding IsOwner, Converter={StaticResource Show}}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button DockPanel.Dock="Right" Content="Сохранить XLSX" Command="{Binding Export}"/>
+                        <TextBlock Text="События за день" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <DatePicker SelectedDate="{Binding Day, Mode=TwoWay}" Width="164" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Background="#ECF6F4" Padding="14" Margin="0,14" TextWrapping="Wrap" FontSize="16" Text="{Binding Summary}"/>
+                    <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Caption}" TextWrapping="Wrap" Text="Каждое событие учитывается в день регистрации. Плата за пост относится к дате публикации. Строки сгруппированы по раздачам и ответственным менеджерам."/>
+                    <DataGrid ItemsSource="{Binding DailyRows}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Менеджер" Binding="{Binding Manager}" Width="135"/>
+                            <DataGridTextColumn Header="Продавец" Binding="{Binding Seller}" Width="130"/>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding Product}" Width="175"/>
+                            <DataGridTextColumn Header="Заказы" Binding="{Binding Orders}" Width="70"/>
+                            <DataGridTextColumn Header="Выкупы" Binding="{Binding Purchased}" Width="74"/>
+                            <DataGridTextColumn Header="Отзывы" Binding="{Binding Reviews}" Width="75"/>
+                            <DataGridTextColumn Header="5 звёзд" Binding="{Binding Positive}" Width="73"/>
+                            <DataGridTextColumn Header="Отмены" Binding="{Binding Cancelled}" Width="77"/>
+                            <DataGridTextColumn Header="Возвраты" Binding="{Binding Returned}" Width="85"/>
+                            <DataGridTextColumn Header="Выплат, шт." Binding="{Binding Payouts}" Width="105"/>
+                            <DataGridTextColumn Header="Выплачено, ₽" Binding="{Binding Paid, StringFormat=N2}" Width="120"/>
+                            <DataGridTextColumn Header="Пост, ₽" Binding="{Binding Fee, StringFormat=N2}" Width="103"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

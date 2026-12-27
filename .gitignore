@@ -1,0 +1,14 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.user
+*.suo
+*.mdf
+*.ldf
+*.docx
+*.pptx
+*.bundle
+*.zip
+.DS_Store
+__pycache__/
