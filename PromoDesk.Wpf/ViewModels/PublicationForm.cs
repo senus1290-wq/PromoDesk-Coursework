@@ -8,10 +8,14 @@ namespace PromoDesk.Wpf.ViewModels
     {
         private readonly IPromoService service;
         public PublicationForm(IPromoService service) { this.service = service; }
-        public string Product { get; set; }
-        public string Seller { get; set; }
-        public string Sku { get; set; }
-        public string Post { get; set; }
+        private string product;
+        public string Product { get => product; set { product = value; Raise(nameof(Product)); } }
+        private string seller;
+        public string Seller { get => seller; set { seller = value; Raise(nameof(Seller)); } }
+        private string sku;
+        public string Sku { get => sku; set { sku = value; Raise(nameof(Sku)); } }
+        private string post;
+        public string Post { get => post; set { post = value; Raise(nameof(Post)); } }
         private Employee manager;
         public Employee Manager
         {
@@ -24,11 +28,11 @@ namespace PromoDesk.Wpf.ViewModels
             }
         }
         private string price = "2000", rate = "50", slots = "10", budget = "10000", fee = "1200";
-        public string Price { get => price; set { price = value; Raise(nameof(Forecast)); } }
-        public string Rate { get => rate; set { rate = value; Raise(nameof(Forecast)); } }
-        public string Slots { get => slots; set { slots = value; Raise(nameof(Forecast)); } }
-        public string Budget { get => budget; set { budget = value; Raise(nameof(Forecast)); } }
-        public string Fee { get => fee; set { fee = value; Raise(nameof(Forecast)); } }
+        public string Price { get => price; set { price = value; Raise(nameof(Price), nameof(Forecast)); } }
+        public string Rate { get => rate; set { rate = value; Raise(nameof(Rate), nameof(Forecast)); } }
+        public string Slots { get => slots; set { slots = value; Raise(nameof(Slots), nameof(Forecast)); } }
+        public string Budget { get => budget; set { budget = value; Raise(nameof(Budget), nameof(Forecast)); } }
+        public string Fee { get => fee; set { fee = value; Raise(nameof(Fee), nameof(Forecast)); } }
         public Campaign Read()
         {
             int n;

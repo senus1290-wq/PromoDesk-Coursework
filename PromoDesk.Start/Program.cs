@@ -152,6 +152,13 @@ namespace PromoDesk.Start
                     if (vm.Request != chosen || heading == null || heading.Text != chosen.Record.OrderNo)
                         throw new InvalidOperationException("Не выбран заказ TM-1002.");
                 }
+                if (i == 1)
+                {
+                    if ((window.FindName("PlanPost") as TextBox)?.Text != form.Post
+                        || (window.FindName("PlanSlots") as TextBox)?.Text != form.Slots
+                        || (window.FindName("PlanBudget") as TextBox)?.Text != form.Budget)
+                        throw new InvalidOperationException("Данные формы не соответствуют плану расходов.");
+                }
                 Save(content, Path.Combine(folder, (i + 1).ToString("00") + ".png"));
             }
             ExcelExport.Save(Path.Combine(folder, "Daily.xlsx"), vm.Day.Value, vm.DailyRows);

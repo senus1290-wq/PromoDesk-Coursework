@@ -169,12 +169,12 @@
                             <TextBlock Text="Название товара" Style="{StaticResource Caption}"/>
                             <TextBox MaxLength="100" Text="{Binding Form.Product, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Text="Код или ссылка на опубликованный пост" Style="{StaticResource Caption}"/>
-                            <TextBox MaxLength="180" Text="{Binding Form.Post, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="PlanPost" MaxLength="180" Text="{Binding Form.Post, UpdateSourceTrigger=PropertyChanged}"/>
                             <UniformGrid Columns="2">
                                 <StackPanel Margin="0,0,10,0"><TextBlock Text="Цена товара, ₽" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Price, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
                                 <StackPanel><TextBlock Text="Компенсация, %" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Rate, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
-                                <StackPanel Margin="0,0,10,0"><TextBlock Text="Лимит участников" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Slots, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
-                                <StackPanel><TextBlock Text="Бюджет выплат, ₽" Style="{StaticResource Caption}"/><TextBox Text="{Binding Form.Budget, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="Лимит участников" Style="{StaticResource Caption}"/><TextBox x:Name="PlanSlots" Text="{Binding Form.Slots, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+                                <StackPanel><TextBlock Text="Бюджет выплат, ₽" Style="{StaticResource Caption}"/><TextBox x:Name="PlanBudget" Text="{Binding Form.Budget, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
                             </UniformGrid>
                             <TextBlock Text="Согласованная плата за пост, ₽" Style="{StaticResource Caption}"/>
                             <TextBox Text="{Binding Form.Fee, UpdateSourceTrigger=PropertyChanged}"/>
