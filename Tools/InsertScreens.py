@@ -30,7 +30,7 @@ def insert(doc, shots, out):
             if png[:8] != b"\x89PNG\r\n\x1a\n" or png[12:16] != b"IHDR":
                 raise ValueError("Неверный формат снимка " + tag[1])
             w,h = struct.unpack(">II",png[16:24])
-            if w < 1000 or h < 600 or abs(w/h - 1.6) > .025:
+            if w < 1000 or h < 600 or not 1.2 <= w/h <= 1.9:
                 raise ValueError("Ожидается кадр WPF из Tools/Capture.ps1")
             pictures[image] = png
             cy = int(re.search(r'<wp:extent [^>]*cy="(\d+)"',block)[1])
@@ -40,7 +40,7 @@ def insert(doc, shots, out):
         if len(pictures) != 4:
             raise ValueError("В этой версии записки не найдено четыре метки PromoDeskScreen.")
         old = "На рисунках 9–12 показаны макеты интерфейса на учебных данных. Они иллюстрируют порядок действий до запуска WPF в Windows."
-        if old not in xml:
+        if old not in xml and "На рисунках 9–12 показаны вкладки приложения WPF" not in xml:
             raise ValueError("Проверьте версию записки и вводную строку перед рисунком 9.")
         xml = xml.replace(old,"На рисунках 9–12 показаны вкладки приложения WPF, открытые в Windows на учебной базе SQL Server LocalDB.")
         xml = xml.replace("В макете доступен экспорт в CSV. ","")

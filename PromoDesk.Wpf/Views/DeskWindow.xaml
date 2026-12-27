@@ -48,6 +48,12 @@
                     <ContentPresenter VerticalAlignment="Center"/>
                 </Border>
             </ControlTemplate></Setter.Value></Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#C4E4F8"/>
+                    <Setter Property="Foreground" Value="#102F47"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
         <Style TargetType="TabItem"><Setter Property="Padding" Value="17,9"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
         <Style x:Key="Caption" TargetType="TextBlock">
@@ -126,7 +132,7 @@
                         <Border Grid.Column="1" BorderThickness="1" BorderBrush="#DBE6EE" CornerRadius="6" Padding="14,11">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel Margin="0,0,4,0">
-                                    <TextBlock Style="{StaticResource Heading}" Text="{Binding Request.Record.OrderNo, TargetNullValue=Заявка, FallbackValue=Заявка}"/>
+                                    <TextBlock x:Name="OrderHeader" Style="{StaticResource Heading}" Text="{Binding Request.Record.OrderNo, TargetNullValue=Заявка, FallbackValue=Заявка}"/>
                                     <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Foreground="#456178" MinHeight="56"/>
                                     <TextBlock Text="Подтверждение или причина" Style="{StaticResource Caption}"/>
                                     <TextBox Text="{Binding Detail, UpdateSourceTrigger=PropertyChanged}" MaxLength="200"/>

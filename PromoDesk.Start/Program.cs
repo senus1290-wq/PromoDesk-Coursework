@@ -86,8 +86,8 @@ namespace PromoDesk.Start
             window.ShowInTaskbar = false;
             window.Left = -4000;
             window.Top = 0;
-            window.Width = 1440;
-            window.Height = 900;
+            window.MinWidth = window.Width = 1440;
+            window.MinHeight = window.Height = 900;
             window.Loaded += async (sender, e) =>
             {
                 try
@@ -132,6 +132,8 @@ namespace PromoDesk.Start
 
             var content = (Panel)window.Content;
             content.Background = window.Background;
+            content.Width = 1440;
+            content.Height = 900;
             for (int i = 0; i < 4; i++)
             {
                 vm.Tab = i;
@@ -146,7 +148,9 @@ namespace PromoDesk.Start
                     table.SetCurrentValue(DataGrid.SelectedItemProperty, chosen);
                     table.ScrollIntoView(chosen);
                     await Settle(window);
-                    if (vm.Request != chosen) throw new InvalidOperationException("Не выбран заказ TM-1002.");
+                    var heading = window.FindName("OrderHeader") as TextBlock;
+                    if (vm.Request != chosen || heading == null || heading.Text != chosen.Record.OrderNo)
+                        throw new InvalidOperationException("Не выбран заказ TM-1002.");
                 }
                 Save(content, Path.Combine(folder, (i + 1).ToString("00") + ".png"));
             }
@@ -174,6 +178,10 @@ namespace PromoDesk.Start
 
         private static void Save(FrameworkElement content, string path)
         {
+            var size = new Size(1440, 900);
+            content.Measure(size);
+            content.Arrange(new Rect(new Point(0, 0), size));
+            content.UpdateLayout();
             const int scale = 2;
             int width = (int)Math.Ceiling(content.ActualWidth * scale);
             int height = (int)Math.Ceiling(content.ActualHeight * scale);

@@ -68,6 +68,7 @@ namespace PromoDesk.Wpf.ViewModels
             {
                 if (refreshing || value == request) return;
                 request = value;
+                Raise(nameof(Request));
                 ResetDetails();
             }
         }
@@ -273,7 +274,7 @@ namespace PromoDesk.Wpf.ViewModels
             DailyRows = IsOwner && day.HasValue ? service.Daily(data, day.Value) : new List<DailyRow>();
             Summary = DailyRows.Count == 0 ? "За выбранный день событий нет." :
                 "Заказов " + DailyRows.Sum(r => r.Orders) + "     Выкупов " + DailyRows.Sum(r => r.Purchased)
-                + "     Оценок 5 " + DailyRows.Sum(r => r.Positive)
+                + "     Оценок в 5 звёзд — " + DailyRows.Sum(r => r.Positive)
                 + "     Выплаты " + Money(DailyRows.Sum(r => r.Paid)) + "     Размещения " + Money(DailyRows.Sum(r => r.Fee));
             Raise(nameof(Summary), nameof(DailyRows));
         }
